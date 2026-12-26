@@ -17,6 +17,7 @@ from starlette.datastructures import Headers
 
 from . import catalog, gemini, groups, protocol, store, trust
 from . import commerce as shop
+from .hosting import extra_hosts, extra_origins
 from .catalog import Filters, Model, Profile, Quantity, RuleError
 
 WEB = Path(__file__).resolve().parents[1] / "web"
@@ -32,14 +33,6 @@ hits = defaultdict(deque)
 password_slots = asyncio.Semaphore(2)
 
 
-def _extra_origins() -> set[str]:
-    return {o.strip() for o in os.getenv("EXTRA_ORIGINS", "").split(",") if o.strip()}
-
-
-def _extra_hosts() -> list[str]:
-    return [h.strip() for h in os.getenv("EXTRA_HOSTS", "").split(",") if h.strip()]
-
-
 def _is_trusted_host(host: str) -> bool:
     if not host:
         return False
@@ -51,7 +44,7 @@ def _is_trusted_host(host: str) -> bool:
         return False
     if hostname in LOOPBACK_HOSTS:
         return True
-    for entry in _extra_hosts():
+    for entry in extra_hosts():
         if entry.endswith(":*"):
             if hostname == entry[:-2].lower():
                 return True
@@ -113,9 +106,9 @@ class Boundary:
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
         headers = Headers(scope=scope)
-        extra_origins = _extra_origins()
+        allowed_origins = extra_origins()
         origin = headers.get("origin")
-        cors_allowed = bool(origin and origin in extra_origins)
+        cors_allowed = bool(origin and origin in allowed_origins)
 
         async def reject(code, error_code, message):
             extra = {"WWW-Authenticate": "Bearer"} if code == 401 else {}
@@ -200,7 +193,7 @@ class Boundary:
                     return await reject(429, "rate_limited", "Too many requests. Please wait a minute.")
             if path not in PUBLIC:
                 scheme, _, token = headers.get("authorization", "").partition(" ")
-                uid = store.identify(token) if scheme.lower() == "bearer" and token else None
+                uid = await asyncio.to_thread(store.identify, token) if scheme.lower() == "bearer" and token else None
                 if not uid:
                     return await reject(401, "unauthorized", "Sign in again to continue.")
                 user_limit = _user_rate_limit_for(path)
@@ -212,9 +205,12 @@ class Boundary:
 
 @asynccontextmanager
 async def lifespan(app):
-    store.init()
-    async with protocol.mcp.session_manager.run():
-        yield
+    await asyncio.to_thread(store.init)
+    try:
+        async with protocol.mcp.session_manager.run():
+            yield
+    finally:
+        store.close()
 
 
 app = FastAPI(title="Twiggy Commerce", lifespan=lifespan, docs_url=None, redoc_url=None)
@@ -469,9 +465,9 @@ STREAM_HEADERS = {"X-Accel-Buffering": "no", "Cache-Control": "no-store"}
 async def events(request: Request):
     async def watch():
         previous = None
-        while store.identify(request.state.token):
-            current = cart(request)
-            latest = orders(request)
+        while await asyncio.to_thread(store.identify, request.state.token):
+            current = await asyncio.to_thread(cart, request)
+            latest = await asyncio.to_thread(orders, request)
             key = (current.revision, [(o.order_id, o.status) for o in latest])
             if previous != key:
                 yield sse({"cart": current.model_dump(), "orders": [o.model_dump() for o in latest]})

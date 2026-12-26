@@ -18,7 +18,7 @@ Next I would improve ambiguous and unavailable requests, then test the same case
 | 9–12 min | Open an external client, mint a separate judge profile, inspect the schemas and retrieve R007. | Chat uses the same SDK and underlying functions. The catalogue loader strips all restaurant descriptions. The original injection remains in the data file for audit. |
 | 12–15 min | Set budget to ₹1,000. Add D0001. Create a link, add D0005 from an independent session, and review as host. | The combined total is ₹629. The first preview dies when the invite is created. Guest edits have no checkout privilege. Refreshing the invite after review fails. |
 | 15–18 min | Eval Lab, current local run, failed IDs, archived Gemini run and one regression test. | Discuss the difference between successful completion and recorded constraints. A missing kitchen cannot be fixed by silently changing its ID. |
-| 18–20 min | ARCHITECTURE.md and the deployment checklist. | Discuss single-instance SQLite, simulated time, missing labels, optional model dependence, and what would change for multiple replicas. |
+| 18–20 min | ARCHITECTURE.md and the deployment checklist. | Discuss single-instance storage with local SQLite or hosted Postgres, simulated time, missing labels, optional model dependence, and what would change for multiple replicas. |
 
 ## Questions to practice
 

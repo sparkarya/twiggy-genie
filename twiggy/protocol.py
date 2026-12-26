@@ -1,5 +1,4 @@
 """A stateless Streamable HTTP server and Genie's SDK client."""
-import os
 from contextlib import asynccontextmanager
 from typing import Literal
 
@@ -13,11 +12,9 @@ from pydantic import Field
 from . import commerce as shop
 from . import store
 from .catalog import Diet, Filters, Menu, Price, Quantity, Results, Spice, menu, search
+from .hosting import extra_hosts, extra_origins
 
-_EXTRA_HOSTS = [h.strip() for h in os.getenv("EXTRA_HOSTS", "").split(",") if h.strip()]
-_EXTRA_ORIGINS = [o.strip() for o in os.getenv("EXTRA_ORIGINS", "").split(",") if o.strip()]
-
-ALLOWED_HOSTS = ["127.0.0.1", "127.0.0.1:*", "localhost", "localhost:*", "[::1]", "[::1]:*", *_EXTRA_HOSTS]
+ALLOWED_HOSTS = ["127.0.0.1", "127.0.0.1:*", "localhost", "localhost:*", "[::1]", "[::1]:*", *extra_hosts()]
 ALLOWED_ORIGINS = [
     "http://127.0.0.1", "http://127.0.0.1:*",
     "http://localhost", "http://localhost:*",
@@ -25,7 +22,7 @@ ALLOWED_ORIGINS = [
     "https://127.0.0.1", "https://127.0.0.1:*",
     "https://localhost", "https://localhost:*",
     "https://[::1]", "https://[::1]:*",
-    *_EXTRA_ORIGINS,
+    *extra_origins(),
 ]
 
 # Both the outer ASGI Boundary middleware and FastMCP validate Host and Origin.

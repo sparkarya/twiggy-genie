@@ -13,7 +13,7 @@ flowchart TD
     F["Friend with private link"] --> R
     M --> C["Catalogue and commerce rules"]
     R --> C
-    C --> S["SQLite"]
+    C --> S["SQLite locally or PostgreSQL on Render"]
     C --> V["Constraint checks"]
     V --> D["Official JSON catalogue"]
     C --> D
@@ -30,7 +30,7 @@ flowchart TD
 
 ## What the database remembers
 
-| SQLite table | Keys and purpose |
+| Storage table | Keys and purpose |
 | --- | --- |
 | users | Integer primary key, optional unique email, salted scrypt password hash, validated profile JSON and revision |
 | sessions | Digest of random bearer, owner, expiry and dialogue state. A pending chat approval can be held in this private server-side dialogue. Protect the DB and backups accordingly. |
@@ -39,7 +39,7 @@ flowchart TD
 | orders | Random order ID, user, creation time, frozen cart and optional cancellation time |
 | invitations | One per host, secret digest, session foreign key with cascade on logout, expiry and captured request limits |
 
-Catalogue IDs are stable keys into the JSON maps loaded at startup. CSV is a cross-check. No intent file is used during ordering. SQLite WAL and short write transactions serialize check-and-write steps. No provider call runs inside a database transaction.
+Catalogue IDs are stable keys into the JSON maps loaded at startup. CSV is a cross-check. No intent file is used during ordering. The local SQLite backend uses WAL and short write transactions. When DATABASE_URL is set, the server uses the twiggy schema in PostgreSQL. A transaction-level advisory lock serializes writes across connections to preserve the same cart and approval guarantees. Reads use repeatable snapshots, timestamps use double precision and an identity column preserves line order. Each transaction sets its own schema search path so pooled Neon connections are safe to reuse. No provider call runs inside a database transaction.
 
 ## Consent and retries
 
@@ -72,6 +72,6 @@ The simulator derives the state from elapsed time since placement. Every `STEP_S
 - Address coordinates determine haversine distance. Without a coordinate pair Twiggy uses the selected city centre. Travel is rounded up at 24 km/h. Cart ETA uses the longest prep time plus one trip. The simulator's accelerated clock is independent of this estimate.
 - The profile budget is a hard cap. An explicit limit in the conversation can tighten it. Prices are integer rupees. Delivery fees and taxes are zero in this simulation. A one-kitchen cart makes the travel and billing model explainable.
 - `is_open` is the organizer's availability flag. The app never silently rewrites restaurant mappings or infers hours from the machine clock. Label checks cannot verify a kitchen's ingredients or cross-contact.
-- The read-only catalogue fits in memory. SQLite, in-process turn locks and rate limits suit one persistent instance. Scaling out would require shared transactional storage, coordinated limits and a shared event system.
+- The read-only catalogue fits in memory. Use one app instance with either storage backend. Turn locks and rate limits are in process. Scaling out would require coordinated limits and a shared event system.
 - Optional model calls can transmit message text, recent context, city, diet, budget, allergens and filtered tool results to the configured provider. Tool responses sent to the model omit address fields, credentials and approval IDs. Users can still type private information into messages. Use synthetic test details.
 - Planning ambiguity, unknown menu items and quota errors remain measurable risks. The local path is reproducible. It handles a constrained English and Hinglish vocabulary. It does not understand every paraphrase.

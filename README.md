@@ -4,6 +4,12 @@
 
 [Architecture](ARCHITECTURE.md) · [20-minute walkthrough](WALKTHROUGH.md) · [Deployment](DEPLOYMENT.md) · [Evaluation evidence](results/submission.json)
 
+## Deploy on Render Free with Neon
+
+[Deploy Twiggy on Render](https://render.com/deploy?repo=https://github.com/sparkarya/twiggy-genie) · [Setup guide](DEPLOYMENT.md)
+
+Create a separate Neon Free project in AWS Singapore and save its pooled connection URI as the Render secret `DATABASE_URL`. The template requests a single Free web service in Singapore. It creates the PostgreSQL tables at startup. No paid disk or external AI key is needed. The app can take about a minute to wake after 15 idle minutes. Keep the GitHub repository private and grant Render access only to this repository. The web service has a public URL, so use synthetic demo details.
+
 ## Try it in a minute
 
 Use Python 3.12. From an extracted copy on Windows, double-click **Run-Twiggy.cmd** or run the following in PowerShell. The launcher creates a private virtual environment and installs the pinned dependencies on first use. It defaults to the local planner with no provider key.
@@ -60,7 +66,7 @@ Use a fresh preview after any change. If the first approval returns RECONFIRM_RE
 | M6 · Evals | All 40 v1 intents through HTTP and chat SSE. See the measured results below. |
 | G1–G3 | Streaming responses and tool events, single-dish preference memory, cart and status events pushed to the chat. |
 | Bonus | Hinglish, browser voice input and output, shared links for group orders, Indian meal-time ranking. Link authorization and Hinglish tested locally. Voice needs a compatible browser and permission. |
-| Engineering | Includes tests, .env.example, setup, architecture, Dockerfile and a paid persistent hosting example. Browser visuals, voice, container startup, public links, Git history and uptime remain release checks. |
+| Engineering | Includes tests, .env.example, setup, architecture, Dockerfile and a Render Free template for Neon Postgres. Browser visuals, voice, container startup, public links, Git history and uptime remain release checks. |
 
 ## Reproduce the checks
 
@@ -73,7 +79,7 @@ py -3.12 start.py --probe --port 8012
 py -3.12 start.py --eval --port 8012
 ```
 
-The test suite uses a temporary DB. The probe and evaluation create fresh test profiles and simulated orders in the running server. The eval command writes `results/my-run.json`. To refresh the report used by Eval Lab deliberately, run `python -m scripts.evaluate --base http://127.0.0.1:8012 --out results/submission.json` from the environment with the dependencies installed. Use local mode for a no-provider run.
+The test suite defaults to temporary SQLite. To run against PostgreSQL, set `TWIGGY_TEST_DATABASE_URL` to a fresh disposable database. The test harness ignores the deployment credential in `DATABASE_URL`. The probe and evaluation create fresh test profiles and simulated orders in the running server. The eval command writes `results/my-run.json`. To refresh the report used by Eval Lab deliberately, run `python -m scripts.evaluate --base http://127.0.0.1:8012 --out results/submission.json` from the environment with the dependencies installed. Use local mode for a no-provider run.
 
 | Local measurement | Observed |
 | --- | --- |

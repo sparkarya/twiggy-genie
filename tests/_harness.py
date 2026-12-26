@@ -17,6 +17,11 @@ def get_client() -> TestClient:
     if _client is not None:
         return _client
     _folder = tempfile.TemporaryDirectory()
+    # Never run the test suite against an inherited deployment database.
+    for key in ("DATABASE_URL", "RENDER", "RENDER_EXTERNAL_HOSTNAME"):
+        os.environ.pop(key, None)
+    if os.getenv("TWIGGY_TEST_DATABASE_URL"):
+        os.environ["DATABASE_URL"] = os.environ["TWIGGY_TEST_DATABASE_URL"]
     os.environ["TWIGGY_DB"] = str(Path(_folder.name) / "test.db")
     os.environ["MODEL_KEY"] = ""
     os.environ["MODEL_URL"] = ""

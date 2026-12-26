@@ -67,11 +67,12 @@ class Checkout(Model):
 
 def snapshot(db, uid):
     p = store.profile(db, uid)
-    revision = db.execute("SELECT revision FROM users WHERE id=?", (uid,)).fetchone()[0]
+    revision = db.execute("SELECT revision FROM users WHERE id=?", (uid,)).fetchone()["revision"]
     rows = db.execute("SELECT dish,qty FROM lines WHERE uid=? ORDER BY rowid", (uid,))
     items = []
-    for key, qty in rows:
-        d = DISHES[key]
+    for row in rows:
+        qty = row["qty"]
+        d = DISHES[row["dish"]]
         check_dish(p, d)
         r = RESTAURANTS[d.restaurant_id]
         dish = option(d, r, distance(p, r)[1])
@@ -109,7 +110,7 @@ def edit_in_transaction(db, uid, dish_id, quantity, mode, replace_dish_id, expec
                              (uid, replace_dish_id)).rowcount
         if not removed:
             raise RuleError("Choose an existing cart item to swap.")
-    current = {k: n for k, n in db.execute("SELECT dish,qty FROM lines WHERE uid=?", (uid,))}
+    current = {r["dish"]: r["qty"] for r in db.execute("SELECT dish,qty FROM lines WHERE uid=?", (uid,))}
     if mode != "set":
         quantity += current.get(dish_id, 0)
     if quantity > 50:
@@ -119,7 +120,7 @@ def edit_in_transaction(db, uid, dish_id, quantity, mode, replace_dish_id, expec
         check_dish(store.profile(db, uid), d)
         if any(DISHES[k].restaurant_id != d.restaurant_id for k in current):
             raise RuleError("One kitchen per cart. Clear this cart or choose from the same restaurant.")
-        db.execute("""INSERT INTO lines VALUES(?,?,?) ON CONFLICT(uid,dish)
+        db.execute("""INSERT INTO lines(uid,dish,qty) VALUES(?,?,?) ON CONFLICT(uid,dish)
                       DO UPDATE SET qty=excluded.qty""", (uid, dish_id, quantity))
     else:
         if dish_id not in current:
@@ -134,7 +135,10 @@ def issue_preview(db, uid, cart, stage):
     db.execute("DELETE FROM invitations WHERE uid=?", (uid,))
     confirmation = secrets.token_urlsafe(32)
     expires = time.time() + TTL
-    db.execute("INSERT OR REPLACE INTO previews VALUES (?,?,?,?,?,?)",
+    db.execute("""INSERT INTO previews VALUES (?,?,?,?,?,?)
+                  ON CONFLICT(uid) DO UPDATE SET digest=excluded.digest,
+                  revision=excluded.revision, expires=excluded.expires,
+                  stage=excluded.stage, snapshot=excluded.snapshot""",
                (uid, store.digest(confirmation), cart.revision, expires, stage, cart.model_dump_json()))
     return confirmation, expires
 

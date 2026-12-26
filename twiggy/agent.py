@@ -449,8 +449,7 @@ class Turn:
             portions = "portion" if plan.quantity == 1 else "portions"
             reason = (f"I couldn’t match {plan.quantity} {portions} in {cart['city']} "
                       f"with your filters and ₹{limit} limit.")
-            with store.transaction(False) as db:
-                profile = store.profile(db, self.uid)
+            profile = await asyncio.to_thread(store.current_profile, self.uid)
             banned = sorted(set(profile.allergens + policy["exclude_allergens"]))
             if banned:
                 reason += " I excluded " + ", ".join(a.replace("_", " ") for a in banned) + "."
@@ -503,14 +502,14 @@ async def stream(app, uid, token, text):
     async def produce():
         try:
             async with LOCKS[uid % len(LOCKS)], protocol.client(token, app) as session:
-                turn = Turn(session, uid, token, queue)
+                turn = await asyncio.to_thread(Turn, session, uid, token, queue)
                 try:
                     result = await turn.run(text)
                 except RuleError as error:
                     result = reply("blocked", str(error))
                 except ValidationError:
                     result = reply("clarify", "Could you rephrase that with a dish and budget?")
-                store.dialogue_if_profile_unchanged(token, turn.state, turn.start_profile_json)
+                await asyncio.to_thread(store.dialogue_if_profile_unchanged, token, turn.state, turn.start_profile_json)
                 for word in re.findall(r"\S+\s*", result["text"]):
                     await queue.put({"type":"delta", "text":word})
                     await asyncio.sleep(0.012)

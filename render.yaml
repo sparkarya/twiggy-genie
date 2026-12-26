@@ -1,31 +1,17 @@
 services:
   - type: web
     name: twiggy-genie
-    runtime: python
-    plan: starter  # Paid service with persistent SQLite disk.
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn twiggy.main:app --host 0.0.0.0 --port $PORT --timeout-graceful-shutdown 5 --no-access-log
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.10
-      - key: TWIGGY_DB
-        value: /var/data/twiggy.db
-      - key: STEP_SECONDS
-        value: "20"
-      - key: PREVIEW_TTL
-        value: "180"
-      - key: EXTRA_HOSTS
-        sync: false
-      - key: EXTRA_ORIGINS
+      - key: PORT
+        value: "8000"
+      - key: DATABASE_URL
         sync: false
       - key: ENABLE_EVAL_TOKEN
-        value: "true"  # Judges post a JSON profile with no additional secret.
-      - key: MODEL_NAME
-        sync: false
-      - key: MODEL_KEY
-        sync: false
-    disk:
-      name: twiggy-data
-      mountPath: /var/data
-      sizeGB: 1
+        value: "true"
