@@ -1,0 +1,4 @@
+data/*.json text eol=lf
+data/*.csv text eol=crlf
+data/README.md text eol=lf
+*.cmd text eol=crlf

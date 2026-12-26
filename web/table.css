@@ -1,0 +1,672 @@
+/* Restaurant photography and responsive discovery */
+:root{
+ --bg:#fffcf7;--paper:#fffefa;--sand:#f6f0e6;--ink:#251d17;--muted:#6a6157;--accent:#c74213;
+ --accent-hover:#a42e09;--rule:#e8e0d6;--hot:#e44b17;--green:#186647;
+ --pad:clamp(26px,5.2vw,88px);--width:1416px;--bar:78px;
+}
+body,html{height:auto;min-height:100%}
+body{display:block;letter-spacing:-.012em}
+header{background:var(--bg);border-bottom:0}
+.nav,#appShell{max-width:var(--width);width:calc(100% - 2 * var(--pad));margin-inline:auto;padding:0}
+.nav{height:var(--bar);gap:clamp(10px,1.5vw,27px)}
+.brand{font-size:25px;letter-spacing:-1.7px;gap:6px;line-height:1}
+.brandText{display:inline}
+.brandText b{margin:0;color:var(--hot)}
+.wordmark{width:40px;height:40px;color:var(--hot);stroke:none}
+.location.navBtn{border-radius:0;border-left:1px solid #d9cfc1;padding:4px 0 4px 20px;display:flex;gap:6px;font-size:14px}
+.location.navBtn:hover{background:none}
+.location.navBtn svg:last-child{width:14px;color:var(--ink)}
+.navTools,.pickTools,.quick,.titleLine,.baseLine,.pairNames div,.fullTitle,.chatLabel,.duoBanner,#foot{display:flex;align-items:center}
+.navTools{gap:6px;position:relative}
+.nav .tabs{background:none;border:0;gap:clamp(10px,2vw,36px);margin:0 auto;padding:0;height:100%}
+.nav .tab{border-radius:0;padding:0;gap:5px;font-size:14px;height:100%;color:var(--muted);letter-spacing:-.02em}
+.nav .tab.active,.nav .tab:hover{color:var(--accent);background:none;box-shadow:none}
+.nav .tab.active:after{content:"";width:100%;height:2.5px;border-radius:5px;background:var(--hot);position:absolute;bottom:16px;left:0}
+.tab svg{width:18px;height:18px}
+.round{height:39px;width:39px;border-radius:50%;flex-shrink:0;position:relative}
+.round svg{width:20px;height:20px}
+.round:hover{color:var(--accent);background:#faede4}
+.bordered{border:1px solid #e1d9cf;background:#fff}
+#mobileCart{display:inline-flex;height:42px;background:#261e19;color:white;gap:8px;padding:0 13px 0 16px;border:0;margin-left:7px;font-size:14px}
+#mobileCart:hover{background:#49372c}
+#mobileCart b{display:grid;place-items:center;background:#ff6936;color:#21150f;font-size:12px;border-radius:50%;min-width:21px;height:21px;padding:0}
+.pop{position:absolute;top:calc(100% + 10px);right:0;border-radius:18px;box-shadow:0 12px 40px #30190723;background:#fff;border:1px solid var(--rule);padding:7px;min-width:218px;z-index:10}
+.pop button,.pop #auth{padding:12px;display:flex;justify-content:flex-start;background:transparent;color:var(--ink);font-size:14px;gap:10px;width:100%;border-radius:11px}
+.pop button:hover,.pop #auth:hover{background:var(--sand)}
+.pop #auth{border-top:1px solid var(--rule);color:var(--accent)}
+#view-discover.active{display:block}
+.hero{margin:10px 0 0;position:relative;isolation:isolate;background:#ffecd2;overflow:hidden;border-radius:32px}
+.cover,.wash{height:100%;position:absolute;right:0;top:0;z-index:-2}
+.cover{object-fit:cover;object-position:53% 50%;width:68%}
+.wash{width:100%;z-index:-1;background:linear-gradient(90deg,#ffeed6 0%,#ffecd3 32%,rgba(255,234,205,.98) 36%,rgba(255,231,198,.85) 43%,rgba(255,227,190,.05) 57%,transparent 61%)}
+.lead{padding:clamp(34px,3.2vw,56px) 0 clamp(32px,3vw,48px) 4.5%;width:51.5%}
+.hero .eyebrow{display:flex;gap:7px;align-items:center;color:#a9340e;letter-spacing:2px;font-size:11px}
+.hero .eyebrow svg{width:19px;height:19px}
+.lead h1{font-size:clamp(58px,5.9vw,94px);line-height:.98;letter-spacing:-.066em;margin:15px 0 25px;font-weight:400;color:#251b15}
+.lead h1 em{color:#cf4113;display:inline-block}
+.flourish{width:.76em;height:.66em;stroke:var(--hot);stroke-width:5px;vertical-align:baseline;transform:translate(2px,-.21em)}
+.ask{width:100%;height:66px;display:flex;align-items:center;gap:9px;border-radius:20px;background:#fff;box-shadow:0 5px 24px rgba(124,64,20,.125);border:1px solid #f0d5b9;padding:7px 8px 7px 18px}
+.ask:focus-within{box-shadow:0 0 0 3px #e44b1730}
+.ask>svg{width:23px;height:23px;color:var(--hot)}
+.ask input{flex:1;min-width:0;border:0;background:none;padding:0;height:100%;font-size:15px;outline:0;letter-spacing:-.015em}
+.ask input::placeholder{color:#726c66;opacity:1}
+.ask .mic{color:#6e6257;width:32px}
+.ask .mic.active{background:var(--accent);color:white}
+.go{height:100%;background:#d6410c;color:#fff;border-radius:14px;padding:0 18px;font-size:14px;white-space:nowrap;gap:10px}
+.go:hover{background:var(--accent-hover)}
+.go svg{width:18px;stroke-width:2.3}
+.quick{gap:9px;margin-top:16px;flex-wrap:wrap}
+.quick button{padding:8px 13px;font-size:12.5px;background:#fff9ef9e;border:1px solid #e8caa8;border-radius:40px;line-height:1.35}
+.quick button svg{width:16px;height:16px;color:#c64115}
+.quick button:hover,.quick button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #6f3e151c;border-color:#cf4f1e}
+#spot{position:absolute;bottom:6.2%;right:2.2%}
+.heroDish,.coverNote{background:#fffdf2f5;border-radius:18px;padding:12px 15px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:0 3px 20px #36170f2b;backdrop-filter:blur(8px)}
+.heroDish:hover{transform:translateY(-3px);background:white}
+.heroDish b{display:block;font-size:14px}
+.heroDish small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.heroDish svg{transform:rotate(-43deg);width:22px;height:22px}
+.coverNote{font-size:11px}
+.sectionHead{margin:37px 0 19px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sectionHead h2,.duoBanner h2,#welcome h2{font-size:clamp(32px,3vw,44px);line-height:1.1;letter-spacing:-.055em}
+#pickTitle{scroll-margin-top:calc(var(--bar) + 10px)}
+.pickTools{gap:8px}
+.taste{color:#21563d;border:1px solid #d5e1d5;background:#f0f6ed;font-size:13px;border-radius:22px;height:38px;margin-right:10px;padding:0 14px}
+.taste svg{width:15px}
+.foodGrid{display:grid;gap:clamp(14px,1.55vw,26px);grid-template-columns:repeat(4,minmax(0,1fr))}
+.foodGrid .emptyStateCard{grid-column:1/-1}
+.foodCard,.kitchenCard,.pairCard{min-width:0;display:flex;flex-direction:column;align-items:stretch;position:relative;gap:0;text-align:left;justify-content:flex-start}
+.media,.loadingPhoto{width:100%;aspect-ratio:1.63;display:block;border-radius:20px;overflow:hidden;position:relative;background:#ece3d5}
+.photo,.pairPhoto,.receiptPhoto,.thumb,.fullPhoto{width:100%;height:100%;display:block;object-fit:cover}
+.photo{transition:transform .42s ease;position:absolute;inset:0}
+.media:hover .photo,.kitchenCard:hover .photo{transform:scale(1.045)}
+.deliveryChip,.saveBtn{position:absolute;display:flex;align-items:center;background:#fffffff5;color:#261f19;box-shadow:0 2px 7px #24180715}
+.deliveryChip{bottom:12px;left:12px;gap:4px;padding:4px 9px;border-radius:32px;font-weight:700;font-size:12px}
+.deliveryChip svg{width:14px;height:14px;stroke-width:2}
+.saveBtn{width:34px;height:34px;top:12px;right:12px;border-radius:50%;z-index:1}
+.saveBtn svg{width:18px;height:18px;stroke-width:2}
+.saveBtn[aria-pressed=true] svg,.marked svg{fill:var(--hot);stroke:var(--hot)}
+.titleLine{gap:7px;margin-top:13px}
+.dietDot{border:1.5px solid #1f8840;display:inline-grid;place-items:center;border-radius:3px;width:15px;height:15px;background:white;flex-shrink:0;color:#1f8840}
+.dietDot:after{content:"";width:7.5px;height:7.5px;background:currentColor;border-radius:50%}
+.dietDot.egg,.dietDot.nonveg{color:#a93114;border-color:currentColor}
+.dietDot.nonveg:after{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.dishTitle,.kitchenCard .titleLine b{line-height:1.2;font-size:clamp(16px,1.35vw,21px);letter-spacing:-.038em;font-weight:700;text-align:left}
+.dishTitle:hover,.kitchenCard:hover .titleLine{color:var(--accent)}
+.stars{white-space:nowrap;margin-left:auto;font-size:14px;font-weight:700}
+.stars b{color:#cf5d04}
+.kitchenName{color:var(--muted);font-size:14px;margin-top:4px;font-weight:400}
+.tagNote{color:#776a5c;font-size:12px;margin:3px 0 0;line-height:1.4;font-weight:400}
+.baseLine{justify-content:space-between;padding-top:12px;margin-top:auto;gap:6px}
+.baseLine b{font-size:17px;letter-spacing:-.03em}
+.addOne{display:flex;align-items:center;padding:7px 15px;font-size:13.5px;background:#fff3e8;color:#b13307;gap:8px;border-radius:13px;border:1px solid #ffd6bd}
+.addOne svg{width:16px;height:16px;stroke-width:2.6}
+.addOne:hover{color:white;background:#c63b10;border-color:#c63b10}
+.duoBanner{gap:20px;justify-content:space-between;padding:34px 4%;background:#1a4033;color:#fff8ed;border-radius:24px;margin-top:44px}
+.duoBanner .eyebrow{color:#ffd392}
+.duoBanner h2 em{color:#ffd79d}
+.duoBanner h2{margin:7px 0}
+.duoBanner p{font-size:14px;color:#e1f2e7}
+.duoBanner button{background:#fff4da;color:#203629;flex-shrink:0;padding:14px 21px}
+.kitchenCard .titleLine{justify-content:space-between}
+.kitchenCard .titleLine svg{transform:rotate(-40deg)}
+#foot{gap:20px;border-top:1px solid var(--rule);padding:24px 0;margin-top:40px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+#foot span{flex:1}
+#foot button{font-size:13px;color:var(--ink)}
+#foot button:hover{color:var(--accent)}
+#foot svg{width:16px;height:16px}
+.pageContainer{padding:32px 0 0}
+.searchField{flex:1;min-width:175px}
+.searchField input{width:100%}
+.menuControls{min-width:min(100%,440px)}
+#menuSort{max-width:160px;border-radius:28px}
+.pill{padding:8px 16px}
+.menuBackRow{font-size:19px}
+#picks .media{aspect-ratio:1.58}
+#view-menus .foodGrid{row-gap:32px}
+#view-menus .kitchenCard{padding:0}
+.fullPhoto{height:clamp(155px,28vh,280px);border-radius:18px}
+.fullTitle{gap:8px;font-size:16px;margin-top:13px}
+.fullTitle .ratingBadge{margin-left:auto}
+.facts{display:grid;gap:8px;font-size:14px;background:#f7f3eb;padding:15px;border-radius:14px}
+.facts .bRow{gap:14px}
+.facts .bRow span+span{text-align:right;color:var(--ink);font-weight:700;max-width:64%}
+.subtle{line-height:1.45;color:var(--muted);font-size:13px;display:block}
+#dialogBody{display:flex;flex-direction:column;gap:13px}
+#dialogBody .primary{min-height:44px}
+#dialogBody .error{color:#a3260a}
+.thumb{height:60px;width:60px;border-radius:12px;flex-shrink:0}
+.historyEmpty{display:grid;gap:20px}
+.historyRow>div:first-of-type,.cartItemTop>div,.optionCard>div{flex:1}
+#side .empty{height:auto;min-height:200px}
+#side .empty svg{height:88px}
+.optionCard,.match{max-width:670px}
+.optionCard .thumb{width:84px;height:78px}
+.chatPhotos{display:flex;gap:6px;overflow:auto;max-width:680px}
+.receiptPhoto{min-width:38%;flex:1 1 auto;height:155px;border-radius:16px}
+.receiptPhoto:only-child{max-width:340px;height:180px}
+.chatLabel{justify-content:space-between;padding:0 0 14px;gap:6px}
+.chatLabel .statusPill{max-width:none;display:inline-block}
+.chatLabel .textLink{font-size:13px}
+#view-genie.active{height:calc(100dvh - var(--bar));padding:18px 0 20px}
+body[data-view=genie] #foot{display:none}
+#examples button{background:var(--paper);border:1px solid var(--rule);padding:0 0 14px;overflow:hidden;gap:3px}
+#examples button img{width:100%;height:106px;object-fit:cover;margin-bottom:10px}
+#welcome h2{margin:9px 0 15px}
+#welcome{max-width:780px}
+#examples{margin:22px auto}
+.orderCard>.thumb{height:85px;width:100%}
+.railPane{overflow-x:hidden}
+.proofDetail{overflow-wrap:anywhere;white-space:normal}
+#view-inspector .insCard{padding:16px 20px}
+.callDetails summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:700}
+.callDetails .insGrid{margin-top:12px}
+#evalKpis:has(.kpi:nth-child(8)){grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{overflow-wrap:anywhere}
+#view-eval .kpi strong{white-space:normal}
+#evalRunBanner{overflow-wrap:anywhere}
+#evalRunSelect{max-width:100%}
+.evalControls{min-width:0}
+#view-eval .card,.insCard,.kpi{background:white}
+.missingPhoto{object-fit:contain;padding:20px;background:#ffebd9}
+
+.pairControls{display:grid;grid-template-columns:1fr auto 1fr 1fr 1fr;gap:14px;padding:20px;border-radius:18px;background:#f9ecd9;align-items:end}
+.pairControls label{min-width:0}
+.pairControls select,.pairControls input{height:44px}
+.pairControls .round{align-self:end;margin-bottom:2px}
+#pairGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#pairGrid .emptyStateCard{grid-column:1/-1}
+.pairCard{background:var(--paper);border-radius:21px;border:1px solid var(--rule);padding:14px}
+.pairPhotos{position:relative;display:flex;gap:4px;border-radius:15px;overflow:hidden;aspect-ratio:2.15}
+.pairPhotos img{width:calc(50% - 2px)}
+.pairPhotos b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:white;font-size:22px;width:36px;height:36px}
+.pairNames{display:grid;gap:7px;padding:12px 0 18px;flex:1;font-size:14px}
+.pairCard .titleLine{justify-content:space-between;font-size:17px}
+.pairNames div{gap:6px}
+.pairNames b{margin-left:auto}
+.pairRow{display:flex;gap:12px;align-items:center;padding:10px 0}
+.pairRow small{color:var(--muted);display:block}
+.pairRow .thumb{width:76px;height:76px}
+.pairCost,.pairNext{padding:15px;color:#154731;background:#f0f4e5;border-radius:14px;font-weight:700}
+.pairNext{align-self:center;max-width:460px}
+.pairNext .pairRow{padding-top:0}
+.pairNext .linkBtn{margin-left:5px}
+@media(max-width:1200px){
+  :root{--pad:3.5vw;--bar:72px}
+  .nav{gap:12px}.nav .tab{font-size:13px}.nav .tabs{gap:17px}
+  .navTools{gap:1px}.location.navBtn{padding-left:12px}
+  .ask{height:58px}.go{padding:0 14px;font-size:13px}
+  .ask input{font-size:14px}
+  .lead{width:54%}.ask{gap:6px}
+  .foodCard .titleLine{flex-wrap:wrap}
+  .titleLine .dishTitle{flex:1 1 0}
+}
+@media(max-width:1060px){
+  .nav .tab svg{display:none}.nav .tabs{gap:15px}.brand{font-size:22px}.wordmark{width:35px}
+  .location.navBtn{border:0;font-size:13px;padding:0}.nav .deskSave{display:none}
+  .lead{padding-left:4%;width:56%}.lead h1{font-size:6.5vw}
+  .quick{gap:6px}.quick button{padding:8px 11px;font-size:12px}
+  #pairGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foodGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #picks,#nearby{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dishTitle,.kitchenCard .titleLine b{font-size:16px}
+  .kitchenName{font-size:13px}
+  .tagNote{font-size:11px}
+  .media,#picks .media{aspect-ratio:1.3}
+  #evalKpis:has(.kpi:nth-child(8)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  :root{--bar:113px;--pad:4vw}
+  .nav{height:var(--bar);flex-wrap:wrap;align-content:space-between;padding-top:10px;gap:0}
+  .navTools{margin-left:auto}
+  .nav .tabs{order:4;width:100%;height:51px;justify-content:center;gap:6vw}
+  .nav .tab{font-size:14px}
+  .nav .tab.active:after{bottom:5px}
+  .nav .tab svg{display:inline}
+  .nav .deskSave{display:flex}
+  .location.navBtn{margin-left:20px}
+  .hero{border-radius:24px}
+  .lead{width:61%;padding:28px 0 27px 4%}
+  .lead h1{font-size:7.6vw;margin:12px 0 20px}
+  .cover{width:63%;object-position:56% center}
+  .wash{background:linear-gradient(90deg,#ffeed6 25%,#ffebd2 40%,#ffebd2cf 50%,#ffebd200 65%)}
+  .ask input{font-size:13px}
+  .ask .mic{width:24px}.ask{height:54px;padding-left:10px}
+  .go{gap:5px;padding:0 10px}
+  .quick button{font-size:11px;padding:7px 10px;gap:4px}
+  .heroDish{padding:9px 10px;gap:7px;border-radius:14px}
+  .heroDish b{font-size:12px}.heroDish small{font-size:11px}
+  .heroDish svg{width:17px;height:17px}
+  .foodGrid,#picks,#nearby{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .media,#picks .media{aspect-ratio:1.6}
+  .pairControls{grid-template-columns:1fr 42px 1fr}
+  .pairControls label:nth-last-child(2){grid-column:1/3}
+  .duoBanner{margin-top:32px}
+  #side{top:calc(var(--bar) + 5px);height:auto}
+  .chatLabel .statusPill{max-width:180px}
+}
+@media(max-width:670px){
+  :root{--bar:103px;--pad:16px}
+  .nav{height:var(--bar);padding-top:9px}
+  .nav .tabs{gap:0;justify-content:space-between;height:46px}
+  .nav .tab{font-size:13px;gap:4px}.nav .tab svg{width:15px}
+  .navTools .round{width:32px;height:38px}
+  .navTools .round svg{width:19px}
+  .nav .deskSave{display:none}
+  .brand{font-size:21px;gap:3px;letter-spacing:-1.45px}
+  .wordmark{width:30px;height:30px}
+  .location.navBtn{display:flex;margin-left:11px;gap:2px;font-size:12px}
+  .location.navBtn span{display:inline;max-width:76px;text-overflow:ellipsis;overflow:hidden}
+  .location.navBtn svg{width:14px}
+  #mobileCart{padding:0 10px;height:36px;margin-left:4px;gap:5px}
+  #mobileCart span{display:none}
+  #mobileCart b{min-width:18px;height:18px;font-size:11px}
+  .hero{margin-top:8px;border-radius:22px}
+  .cover{top:0;right:-14%;width:94%;height:76%;object-position:62% 50%}
+  .wash{background:linear-gradient(0deg,#ffeacc 0 20%,rgba(255,234,204,.8) 29%,rgba(255,232,201,0) 48%),linear-gradient(90deg,#ffecd2 5%,#ffecd2 23%,#ffecd2cc 38%,#ffecd200 69%)}
+  .lead{padding:26px 16px 18px;width:100%}
+  .lead h1{font-size:clamp(37px,9.7vw,60px);line-height:1.015;margin:16px 0 35px;max-width:72%}
+  .lead .eyebrow{font-size:9.5px;letter-spacing:1.1px;gap:4px}
+  .lead .eyebrow svg{width:15px}
+  #spot{display:none}
+  .quick{margin-top:12px;gap:5px;flex-wrap:nowrap;justify-content:flex-start}
+  .quick button{font-size:clamp(10px,2.55vw,12.5px);padding:8px 9px;white-space:nowrap;flex-shrink:1;gap:4px}
+  .quick button svg{width:13px}
+  .ask{padding:6px 7px 6px 12px;gap:4px;border-radius:16px;height:53px}
+  .ask>svg{width:17px}.ask input{font-size:14px}
+  .go{font-size:12px;border-radius:11px}
+  .go svg{width:16px}
+  .sectionHead{margin:27px 0 14px;gap:7px}
+  .sectionHead h2{font-size:clamp(23px,6.6vw,32px)}
+  .pickTools{gap:4px}
+  .taste{font-size:11px;padding:0 8px;height:32px;margin:0;gap:4px}
+  .taste svg{width:13px}
+  .pickTools .round{height:31px;width:31px}
+  .pickTools .round svg{width:16px}
+  .foodGrid,#picks,#nearby{gap:19px 13px}
+  .media,#picks .media{aspect-ratio:1.23;border-radius:15px}
+  .deliveryChip{bottom:8px;left:8px;font-size:10.5px;padding:3px 7px}
+  .deliveryChip svg{width:12px;height:12px}
+  .saveBtn{width:28px;height:28px;top:7px;right:7px}
+  .saveBtn svg{height:16px;width:16px}
+  .titleLine{align-items:flex-start;gap:5px;margin-top:10px}
+  .foodCard .titleLine,.kitchenCard .titleLine{position:relative}
+  .dishTitle,.kitchenCard .titleLine b{font-size:15.5px}
+  .stars{font-size:12px}
+  .dietDot{width:12px;height:12px;margin-top:3px}
+  .dietDot:after{width:6px;height:6px}
+  .baseLine{padding-top:9px;align-items:flex-start;flex-wrap:wrap}
+  .baseLine b{font-size:14px;line-height:32px}
+  .addOne{font-size:12px;padding:7px 10px;gap:4px;border-radius:11px}
+  .addOne svg{height:14px;width:14px}
+  .tagNote{font-size:11px;line-height:1.3}
+  .kitchenName{font-size:12.5px}
+  .duoBanner{align-items:flex-start;flex-direction:column;padding:22px}
+  .duoBanner h2{font-size:28px}
+  .duoBanner p{font-size:13px}
+  .duoBanner button{padding:10px 16px}
+  #foot span{width:100%;flex:auto}
+  #foot{font-size:12px;gap:12px}
+  .menuControls{min-width:100%;gap:7px}
+  #menuSort{max-width:125px;font-size:12px}
+  .searchField{min-width:130px}
+  .searchField input{min-width:0}
+  #pairGrid{grid-template-columns:1fr}
+  .pairControls{gap:11px;padding:13px;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}
+  .pairControls .round{width:32px;height:32px;margin-bottom:5px}
+  .pairControls select{font-size:12px;padding:6px}
+  .pairControls label{font-size:12px}
+  .pageContainer{padding-top:22px;min-width:0}
+  .kpiGrid{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:12px}
+  .kpi label,.kpi small{font-size:11px}
+  .kpi strong{font-size:21px;white-space:normal}
+  .insGrid{grid-template-columns:minmax(0,1fr)}
+  .insBox pre,.insMeta{overflow-wrap:anywhere;font-size:11px}
+  #view-inspector .insCard{padding:13px}
+  #examples{margin:13px auto;display:flex;flex-direction:column}
+  #examples button{padding:0 9px 0 0;text-align:left;flex-direction:row;gap:8px;justify-content:flex-start;font-size:13px}
+  #examples b{font-size:13px}
+  #examples button img{height:57px;width:54px;margin-bottom:0}
+  #examples small{font-size:10px;margin-left:auto}
+  #welcome h2{font-size:27px}
+  .subtitle{font-size:14px}
+  .chatLabel .textLink{font-size:12px;padding:6px}
+  .chatLabel .statusPill{max-width:135px;font-size:10px}
+  .chatLabel{padding-bottom:8px}
+  #view-genie.active{padding:10px 0}
+  .theirs{gap:5px}.theirs .logo{display:none}
+  .optionCard{gap:6px;padding:10px}
+  .optionCard .thumb{width:54px;height:60px}
+  .optionCard button{padding:8px}
+  .optionCard b{font-size:13px}
+  .optionCard small{font-size:11px}
+  .receiptPhoto:only-child{height:130px}
+  .answer{font-size:14px}
+  .chips{gap:3px}
+  .chip{font-size:11px;padding:5px 7px}
+  .tracePill{font-size:10.5px}
+  .navTools .pop{right:0}
+  .historyRow{flex-wrap:wrap}
+  .historyRow .thumb{width:54px;height:54px}
+  .fullTitle{font-size:14px}
+}
+@media(max-width:475px){
+  .lead h1{max-width:60%;font-size:clamp(42px,11vw,54px);margin:12px 0 18px}
+  .lead .eyebrow{width:100%;font-size:8.7px}
+  .lead{padding:19px 12px 15px}
+  .cover{height:72%;width:97%;right:-22%;object-position:68% center}
+  .wash{background:linear-gradient(0deg,#ffeacc 0 23%,#ffeacc40 43%,#ffeacc00 55%),linear-gradient(90deg,#ffebd1 12%,#ffebd1 29%,#ffebd1a8 45%,#ffebd100 65%)}
+  .quick{gap:5px;justify-content:space-between}
+  .quick button{padding:7px 6px;justify-content:center;flex:1}
+  .taste span{display:none}
+  .taste:after{content:"Diet";order:1}
+  .taste svg:last-child{display:none}
+  .go svg{display:none}
+  .ask>svg{display:none}
+  .ask input{font-size:13.5px}
+  .feed{padding-inline:0}
+}
+@media(max-width:390px){
+  :root{--pad:12px}
+  .nav .tab{font-size:12px}
+  .nav .tab svg,.location.navBtn svg:first-child{display:none}
+  .brand{font-size:19px}
+  .navTools .round{width:30px}
+  .quick button{font-size:10px;gap:2px}
+  .navTools #orders{display:none}
+  .navTools .pop #orders{display:flex}
+}
+@media(max-width:355px){.location.navBtn svg{display:none}.brand{font-size:17px}.navTools .round{width:26px}.titleLine .stars{display:none}.quick svg{display:none}.lead h1{font-size:37px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+#view-genie.active{flex:none}
+#toolMenu #mobileOrders{display:none}
+@media(max-width:390px){#toolMenu #mobileOrders{display:flex}}
+@media(max-width:475px){
+  .lead h1{max-width:72%;font-size:clamp(35px,10.4vw,49px)}
+  .location.navBtn{margin-left:6px}
+  .quick button{padding-inline:4px}
+  .chatLabel .statusPill{max-width:38%}
+  #view-genie .optionCard{flex-wrap:wrap}
+  .optionCard .thumb{width:56px;height:56px}
+  .optionCard div{min-width:105px}
+}
+@media(max-width:370px){.location.navBtn span{max-width:52px}.quick button{font-size:9.5px}}
+
+.pairSummary{grid-column:1/-1;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;background:#193e32;color:#fffaf0;border-radius:17px}
+.pairSummary small,.compareSection small{font-size:12px;font-weight:700;color:#ffda98;display:block;margin-bottom:6px}
+.pairSummary b{font-size:20px;line-height:1.2;display:block}
+.pairSummary p{font-size:13px;color:#e9f4ea;margin-top:5px}
+.pairSummary .secondary{background:#fff7df;color:#193e32;flex-shrink:0}
+.compareSection{display:grid;gap:6px}
+.compareSection .pairPhotos{aspect-ratio:3.5}
+.compareSection small{color:var(--accent);margin:0}
+@media(max-width:670px){.pairSummary{flex-direction:column;align-items:flex-start}.pairSummary b{font-size:17px}.pairSummary .secondary{padding:9px 13px}}
+#view-genie .pairNext{margin-top:12px}
+#view-genie .pairNext button{margin-top:5px}
+
+/* ================= POLISH LAYER: Mobile, Image Framing, Motion, Clarity ================= */
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes badgeBump{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+
+.view.active{animation:riseIn .24s ease both}
+.theirs,.mine{animation:riseIn .22s ease both}
+.bump{animation:badgeBump .32s cubic-bezier(.2,.85,.32,1.25)}
+
+/* Subtle tactile feedback */
+.primary:active,.secondary:active,.addOne:active,.go:active,.quick button:active,.chip:active{
+  transform:scale(.97);
+}
+.foodCard,.kitchenCard,.pairCard{
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.pairCard:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(45,28,12,.075);
+  border-color:#d8cbb8;
+}
+
+/* Crisp studio image framing & dish centering */
+.media,.pairPhotos,.receiptPhoto,.fullPhoto,.optionCard .thumb,.cartItemTop .thumb{
+  box-shadow:inset 0 0 0 1px rgba(37,29,23,.06);
+}
+.photo,.pairPhoto,.receiptPhoto,.fullPhoto,.thumb{
+  object-position:center 46%;
+}
+.loadingPhoto,.skeleton{
+  background:linear-gradient(90deg,#f0e8db 25%,#f9f4eb 50%,#f0e8db 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.35s ease-in-out infinite;
+}
+.skeletonCard{
+  display:flex;flex-direction:column;gap:10px;
+}
+.skeletonPhoto{
+  width:100%;aspect-ratio:1.63;border-radius:20px;
+}
+.skeletonLine{
+  height:14px;border-radius:8px;
+}
+.skeletonLine.lg{width:76%}
+.skeletonLine.sm{width:46%;height:11px}
+
+/* Refined composer textarea: no premature vertical scrollbar arrows */
+#compose textarea{
+  overflow-y:hidden;
+  min-height:24px;
+  line-height:1.45;
+  padding:8px 4px;
+  scrollbar-width:thin;
+}
+
+/* Cart live-update visual clarity */
+#side.isUpdating .railPane.active{
+  opacity:.72;
+  transition:opacity .18s ease;
+}
+#side.isUpdating .cartItemLinks button,#side.isUpdating .stepper button{
+  pointer-events:none;
+}
+
+/* Distinct confirmation / double-confirmation approval banner */
+.confirmBox{
+  max-width:520px;
+  background:var(--paper);
+  border:1px solid var(--accent-border);
+  border-left:4px solid var(--accent);
+  border-radius:14px;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  box-shadow:0 4px 16px rgba(189,62,25,.08);
+}
+.confirmBox.reconfirm{
+  border-color:var(--amber-border);
+  border-left-color:#c58416;
+  background:var(--amber-soft);
+}
+.confirmLabel{
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.2px;
+  color:var(--accent);
+}
+.confirmBox.reconfirm .confirmLabel{
+  color:var(--amber);
+}
+.confirmBox .actions{margin:0}
+
+/* Readable, untruncated Gemini status pill in chat header */
+.chatLabel{
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:8px;
+  padding-bottom:12px;
+}
+.chatLabel .statusPill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  max-width:none;
+  white-space:nowrap;
+  font-size:11.5px;
+  padding:4px 11px;
+  flex-shrink:0;
+}
+.chatLabel .statusPill.gemini::before{
+  content:"";
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green);
+}
+
+/* Balanced typography & spacing on wide desktops (1366px / 1920px) */
+@media(min-width:1600px){
+  :root{--width:1460px}
+  .sectionHead{margin:44px 0 22px}
+  .lead{padding:58px 0 52px 5%}
+}
+@media(min-width:1061px){
+  #evalKpis:has(.kpi:nth-child(8)){
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  #view-eval .kpi strong{
+    white-space:nowrap;
+    font-size:clamp(24px,2vw,30px);
+  }
+}
+
+/* Tablet polish (768px) */
+@media(max-width:900px) and (min-width:671px){
+  .hero .cover{width:58%;object-position:60% 50%}
+  .wash{background:linear-gradient(90deg,#ffeed6 30%,#ffebd2 46%,rgba(255,235,210,.88) 54%,rgba(255,235,210,0) 70%)}
+  .lead{width:58%;padding:28px 0 26px 4%}
+  .lead h1{font-size:clamp(42px,6.4vw,56px)}
+  .skeletonPhoto{aspect-ratio:1.6}
+}
+
+/* Clean stacked Mobile Hero — ZERO text over the copper bowl! */
+@media(max-width:670px){
+  .hero{
+    display:flex;
+    flex-direction:column;
+    border-radius:22px;
+    background:#ffeed6;
+  }
+  .lead{
+    order:1;
+    width:100%;
+    padding:22px 16px 14px;
+    position:relative;
+    z-index:2;
+  }
+  .lead .eyebrow{
+    font-size:10px;
+    letter-spacing:1.3px;
+  }
+  .lead h1{
+    max-width:none;
+    font-size:clamp(36px,9.8vw,48px);
+    line-height:1.02;
+    margin:10px 0 16px;
+  }
+  .hero .cover{
+    order:2;
+    position:relative;
+    top:auto;
+    right:auto;
+    width:100%;
+    height:clamp(168px,44vw,220px);
+    object-fit:cover;
+    object-position:62% 52%;
+    z-index:0;
+    display:block;
+    border-top:1px solid rgba(204,158,118,.25);
+  }
+  .hero .wash{
+    display:block;
+    top:auto;
+    bottom:0;
+    left:0;
+    right:0;
+    height:52%;
+    width:100%;
+    z-index:1;
+    background:linear-gradient(180deg,rgba(255,238,214,.25) 0%,rgba(255,238,214,0) 40%);
+    pointer-events:none;
+  }
+  .quick{
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:12px;
+  }
+  .quick button{
+    flex:0 1 auto;
+    font-size:11.5px;
+    padding:7px 11px;
+  }
+  .ask{
+    height:52px;
+    border-radius:15px;
+    padding:5px 6px 5px 12px;
+  }
+  .ask input{font-size:13.5px}
+  .go{padding:0 12px;font-size:12.5px}
+  .chatLabel .statusPill{
+    font-size:10.5px;
+    padding:3px 9px;
+    max-width:none;
+  }
+  .chatLabel .textLink{
+    font-size:12px;
+    padding:5px 4px;
+    gap:3px;
+  }
+  .confirmBox{
+    padding:11px 12px;
+  }
+  .skeletonPhoto{aspect-ratio:1.23;border-radius:15px}
+}
+
+@media(max-width:390px){
+  .lead{padding:20px 14px 12px}
+  .lead h1{font-size:35px;margin:8px 0 14px}
+  .hero .cover{height:168px}
+  .quick button{font-size:11px;padding:6px 9px}
+  .chatLabel{gap:4px}
+  .chatLabel .statusPill{font-size:10px;padding:3px 8px}
+  #compose{padding:7px 8px 7px 12px}
+  #compose textarea{font-size:14px}
+  .chips{gap:4px}
+  .chip{font-size:10.5px;padding:5px 8px}
+}
+
+/* Compact, balanced dish photography inside Genie chat bubbles */
+.chatPhotos{max-width:520px;gap:8px}
+.receiptPhoto{height:116px;border-radius:14px;min-width:140px}
+.receiptPhoto:only-child{max-width:248px;height:128px;flex:0 0 auto}
+@media(max-width:670px){
+  .receiptPhoto:only-child{max-width:220px;height:110px}
+  .chatLabel .statusPill{font-size:10px;padding:3px 8px}
+}
+@media(max-width:360px){
+  .lead h1{font-size:32px}
+  .hero .cover{height:152px}
+  .ask .mic{display:none}
+  .chatLabel .textLink i{display:none}
+  .chatLabel .statusPill{font-size:9.5px;padding:3px 7px}
+  #compose textarea{font-size:13.5px}
+}
+
+/* Shared menu and a compact summary attached to each order preview. */
+.inviteList {display:grid;gap:12px}
+.inviteDish {display:grid;align-items:center;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding-block:8px;border-top:1px solid var(--rule)}
+.inviteDish .thumb {height:52px;width:52px;border-radius:12px}
+.inviteDish .secondary {padding:8px 10px}
+.inviteDish small {display:block;color:var(--muted);line-height:1.4;margin-top:4px}
+.reviewFacts {font-size:12px;line-height:1.5;color:var(--ink);display:grid;gap:4px}
+.reviewFacts small {color:var(--muted);font-size:12px}
+.reviewFacts b {overflow-wrap:anywhere}
+#totals .groupLink {width:100%;padding:8px}
+@media(max-width:420px){.inviteDish {grid-template-columns:42px minmax(0,1fr)}.inviteDish .thumb{height:42px;width:42px}.inviteDish button{grid-column:2}}

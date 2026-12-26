@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie · Windows start guide</title>
+<style>
+@font-face{font-family:DM;src:url(web/fonts/DMSans_400Regular.ttf)}
+@font-face{font-family:DM;src:url(web/fonts/DMSans_700Bold.ttf);font-weight:700}
+@font-face{font-family:Fraunces;src:url(web/fonts/Fraunces_400Regular.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#fcfaf5;color:#2b261f;font:17px/1.6 DM,Segoe UI,sans-serif}
+main{max-width:870px;margin:auto;padding:36px 20px 70px}
+header{display:flex;align-items:center;gap:10px}
+header b{font-size:23px;letter-spacing:-1px}
+header span,a{color:#b63715}
+header small{margin-left:auto;background:#f9e7d8;border-radius:33px;padding:5px 11px;font-size:13px}
+h1,h2{font:400 48px/1.13 Fraunces,Georgia,serif;letter-spacing:-1.6px;margin:28px 0 10px}
+h2{font-size:30px;letter-spacing:-.7px;margin:0 0 10px}
+h3{font-size:19px;margin:22px 0 6px}
+p{margin:9px 0} section,details{background:#fffefa;border:1px solid #e6ded2;border-radius:22px;padding:22px 26px;margin:16px 0}
+summary{font-size:19px;font-weight:bold;cursor:pointer}
+code{font: .91em Consolas,monospace;background:#eee9df;border-radius:5px;padding:2px 4px;overflow-wrap:anywhere}
+pre{font:16px/1.55 Consolas,monospace;background:#2c2b25;color:#fff8e7;padding:14px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre span{flex:1;min-width:0}button{cursor:pointer;padding:7px 12px;border:none;border-radius:12px;color:#352416;background:#ffdbad;font:bold 14px DM,Arial,sans-serif}
+.note{background:#edf3e4;color:#365737;border-radius:15px;padding:13px 15px}
+label{display:flex;align-items:center;gap:10px;font-size:15px;color:#426044;font-weight:bold;margin-top:16px}
+input{width:18px;height:18px;accent-color:#457345}
+ol{padding-left:24px}li{margin-bottom:10px}
+@media(max-width:550px){h1{font-size:36px}body{font-size:16px}main{padding:20px 12px}pre{font-size:14px;padding:12px}section,details{padding:17px}header small{font-size:11px}h2{font-size:26px}}
+@media print{button{display:none}section,details,pre{break-inside:avoid}body{font-size:13px}}
+</style></head>
+<body><main>
+<header><b>twiggy <span>genie</span></b><small>Windows · First run</small></header>
+<h1>Pehla order, step by step.</h1>
+<p>Abhi bas teen kaam hain. Python install karna, app chalana aur dekhna ki Genie budget cross hone par kya karti hai. Pehla demo local hai. Koi payment, API key ya sign-in nahi chahiye.</p>
+<section><h2>01 &nbsp; Python install karo</h2>
+<p><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">Python for Windows</a> kholo. Upar <b>Latest Python install manager</b> par click karo. Windows ke liye manager ka MSIX download karke open karo, phir <b>Install</b> click karo. Microsoft Store ka Python Install Manager bhi chalega.</p>
+<p>Start menu mein <b>Command Prompt</b> search karke kholo. Har command ke baad Enter press karo.</p>
+<pre><span>py install 3.12</span></pre>
+<pre><span>py -3.12 --version</span></pre>
+<p class="note">Output mein <b>Python 3.12.x</b> dikhna chahiye. Last number different ho sakta hai.</p>
+<label><input type="checkbox">Python chal raha hai</label>
+</section>
+<section><h2>02 &nbsp; Project chalao</h2>
+<p>ZIP ko right-click karke <b>Extract All</b> chuno. Extracted folder mein <b>start.py</b> aur <b>requirements.txt</b> ek saath dikhne chahiye. Agar file extensions hidden hain toh Explorer mein View → Show → File name extensions on karo.</p>
+<p><b>Run-Twiggy.cmd</b> double-click karo. Agar command se launch karna hai, toh usi folder mein File Explorer ke upar path waali address bar par click karo. <b>cmd</b> type karke Enter dabao. Nayi window mein yeh command chalao.</p>
+<pre><span>py -3.12 start.py --port 8012</span></pre>
+<p>Pehli baar internet chahiye. Script project ke andar <code>.venv</code> banayegi, libraries install karegi aur local server start karegi. Window open chhod do. Browser khud nahi khula toh <a href="http://127.0.0.1:8012/" target="_blank" rel="noopener">Open Twiggy Genie</a> click karo. <a href="http://127.0.0.1:8012/api/health" target="_blank" rel="noopener">Health check</a> mein 120 restaurants aur 3000 dishes aayengi.</p>
+<p>Server band karne ke liye usi terminal mein <b>Ctrl+C</b>. Agli baar isi folder mein wahi start command repeat karo.</p>
+<label><input type="checkbox">Mujhe chat aur cart dikh rahe hain</label>
+</section>
+<section><h2>03 &nbsp; Khud test karo</h2>
+<p>Fresh guest tab mein Bengaluru, City centre, Vegetarian, ₹500 aur empty cart se shuru karo. Neeche waale messages <b>chat box</b> mein bhejo. Har reply poora hone do.</p>
+<pre><span>Something spicy under ₹300, within 30 minutes, no peanuts</span></pre>
+<p><b>Why this dish?</b> kholo. 500 local dishes mein se 11 qualify karti hain. ₹272 ka Mysore Masala Dosa (Regular) milega. ETA 12 min prep + 6 min travel hai. Abhi order place nahi hua.</p>
+<pre><span>Make it two</span></pre>
+<p>₹544 original limit se zyada hai. Cart mein ek hi dosa rehna chahiye. Ab pehle waali approval pending nahi hai.</p>
+<pre><span>Review order</span></pre>
+<p>Fresh preview mein amount aur address padho. Sirf simulation hai. Order chahiye toh <code>yes</code> bhejo. Status chat mein update hoga. Pehle do stages mein cancel kar sakti ho.</p>
+<p class="note"><b>Walkthrough practice</b> &nbsp; “Why did the app need another preview?” Apne words mein explain karo ki chat consent kab valid hai aur server expired ya changed cart ko kaise reject karta hai.</p>
+<label><input type="checkbox">Maine ₹544 block hote dekha aur order status check kiya</label>
+</section>
+<h2>Next steps</h2>
+<details><summary>Tests aur MCP tools ko verify karo</summary>
+<p>App chalti rehne do. Project folder mein address bar se ek aur <b>cmd</b> kholo. In commands ko one by one run karo.</p>
+<pre><span>py -3.12 start.py --test</span></pre>
+<p>Expected result hai <b>Ran 86 tests</b> aur <b>OK</b>. Test database temporary hai.</p>
+<pre><span>py -3.12 start.py --probe --port 8012</span></pre>
+<p>Ye official Python client se local <code>/mcp</code> endpoint par 8 tools call karta hai, ek simulated order place aur cancel karta hai.</p>
+<pre><span>py -3.12 start.py --eval --port 8012</span></pre>
+<p>Ye local server par 40 sample cases run karega. Report <code>results/my-run.json</code> mein milegi. Baseline 34/40 aur zero detected violations hai. Six cases ka reason README mein hai. Gemini enabled ho toh model charges possible hain.</p>
+</details>
+<details><summary>Group order demo</summary>
+<p>Host ka budget pehle ₹1,000 set karo. Genie mein <b>Add 1 D0001</b> bhejo. Profile and tools → Group order se link banao. Link doosre browser ki private window mein kholo. Friend ek Idli Sambar D0005 add kare. Host ke cart mein total ₹629 dikhega. Host “Review order” bole toh link close ho jaata hai. Dono users ke diet aur allergy filters apply hote hain.</p>
+</details>
+<details><summary>Judges ke saamne kya explain karna hai</summary>
+<p><a href="WALKTHROUGH.md">WALKTHROUGH.md</a> mein 20-minute demo, interview practice aur three-line submission draft hai. <a href="README.md">README</a> mein setup aur measured results hain. <a href="ARCHITECTURE.md">Architecture</a> mein approval, database aur MCP flow dekho.</p>
+<p>Apni current Git history preserve karo. Private .env, tokens aur database commit mat karna. <a href="DEPLOYMENT.md">Deployment checklist</a> follow karke live URL, incognito, judge token aur external MCP client test karo. Render template paid hai.</p>
+</details>
+<details><summary>Optional Gemini experiment</summary>
+<p>Pehle local baseline pass karo. Gemini use karne par food requests Google ko ja sakti hain. Synthetic test messages use karo aur apne account ki pricing aur usage limits check karo.</p>
+<p><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> mein function calling support karne waala available Gemini model test karo. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">API key</a> private rakho. File Explorer mein <code>.env.example</code> ki copy banakar <code>.env</code> naam do. Notepad mein sirf <code>MODEL_NAME</code> mein exact Gemini model ID aur <code>MODEL_KEY</code> mein key apne laptop par fill karo. <code>MODEL_URL</code> blank rehne do. Key chat, frontend, screenshot, commit ya shared ZIP mein kabhi mat daalo.</p>
+<p>Old server ko Ctrl+C se stop karo. Project folder mein run karo.</p>
+<pre><span>py -3.12 start.py --gemini --port 8012</span></pre>
+<p>Fresh guest tab mein “Mujhe teekha veg khana chahiye 300 ke andar” try karo. Tool calls expand karo. <b>Model assisted</b> ka matlab model response parse hua. <b>Local fallback</b> ka matlab external request ya validation fail hui. <b>Local rules</b> ka matlab is turn par model call nahi hua. Normal start command model off rakhti hai. Live provider is bundle ke tests mein use nahi hua.</p>
+</details>
+<details><summary>Agar error aaye</summary>
+<h3>“py is not recognized”</h3><p>Install manager finish hone ke baad terminal close karke naya kholo. Agar purana launcher installed hai toh <code>pymanager install 3.12</code> try karo.</p>
+<h3>“Can't open file start.py”</h3><p>Folder ke andar <code>dir</code> run karo. Agar <code>start.py</code> missing hai toh inner folder kholo aur address bar mein <code>cmd</code> type karo. Compressed ZIP se launch mat karo.</p>
+<h3>Port 8012 unavailable</h3><p>Apne old server ko Ctrl+C se stop karo ya <code>py -3.12 start.py --port 8010</code> run karo. Probe aur eval mein bhi <code>--port 8010</code> add karo.</p>
+<h3>“IncompleteFieldDefinitionWarning”</h3><p>Is dependency warning ke baad agar “Application startup complete” aur health check success dikhe, toh app chal rahi hai. Startup fail ho toh last 5–10 error lines note karo. Credentials aur personal file paths hata kar help maango.</p>
+</details>
+<p class="note">Ye local build hai. Submission ke liye apne repo ka public URL aur separately deployed HTTPS app chahiye. Localhost sirf tumhare laptop par chalega. Live link ko incognito aur remote MCP client se verify karo.</p>
+</main>
+<script>
+for (const pre of document.querySelectorAll("pre")){
+ const btn=document.createElement("button");
+ btn.textContent="Copy";
+ btn.onclick=async()=>{
+   try{await navigator.clipboard.writeText(pre.firstElementChild.textContent);btn.textContent="Copied"}
+   catch{const range=document.createRange();range.selectNodeContents(pre.firstElementChild);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);btn.textContent="Ctrl+C"}
+   setTimeout(()=>btn.textContent="Copy",1700);
+ };
+ pre.append(btn);
+}
+</script></body>
+</html>

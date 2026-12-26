@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Twiggy Genie — Proof-Carrying AI Food Commerce powered by MCP and deterministic safety verification.">
+  <title>Twiggy Genie · Proof-Carrying AI Food Commerce</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+  <link rel="stylesheet" href="/assets/table.css">
+  <link rel="icon" href="/assets/bowl.svg" type="image/svg+xml">
+  <script defer src="/assets/table.js"></script>
+  <script defer src="/assets/group.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h6M12 7v5l3 2"/></symbol>
+  <symbol id="basket" viewBox="0 0 24 24"><path d="M3 9h18l-2 12H5L3 9ZM7 9a5 6 0 0 1 10 0"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 1 0 14 0M12 18v4"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C18 6 7 3 5 12a6 6 0 0 0 7 7c8-1 9-11 8-16ZM3 21l11-11"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="activity" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19L12 3Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="xcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="magic" viewBox="0 0 24 24"><path d="M10 3q0 8 8 10-8 1-8 9-1-8-9-9 9-2 9-10M19 1q0 4 4 5-4 0-4 5 0-5-5-5 5-1 5-5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8.5c0-5 6-8 10-3C16 .5 22 3.5 22 8.5 22 14 14 19 12 21Z"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.5"/><path d="M1 20v-1a7 6 0 0 1 14 0v1M15 4a3.5 3.5 0 0 1 0 7m3 3q5 1 5 6"/></symbol>
+  <symbol id="fire" viewBox="0 0 24 24"><path d="M11 2C11 8 4 9 4 15a8 7 0 0 0 16 0c0-4-3-7-3-7a6 6 0 0 1-2 4c2-7-4-10-4-10Z"/><path d="M12 21c-5-1-2-5 0-7 0 2 5 4 0 7Z"/></symbol>
+  <symbol id="cake" viewBox="0 0 24 24"><path d="M3 20v-8l13-6q5 3 5 6v8ZM3 12h18M3 16h18"/><circle cx="10" cy="6" r="2.5"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#discover" data-view-link="discover" aria-label="Twiggy Genie home"><svg viewBox="0 0 50 48" class="wordmark" aria-hidden="true"><path fill="currentColor" d="M2 22q0-2 3-2h38q3 0 3 2c-1.3 10-6 15-14 18l1 2c.7 2-.7 3-2 3H16c-1.3 0-2.5-1-1.7-3l1-2C8 37 3 31 2 22Z"/><path d="M14 26q1.5 7.5 10 7t10-7" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path fill="currentColor" d="M20 18Q20 12 12 11Q20 9 20 2Q22 9 29 10Q22 12 20 18M35 15Q36 10 30 8Q36 7 36 1Q37 7 42 8Q36 9 35 15M6 16q3 0 4-4q0 4 4 4q-4 1-4 4q-1-3-4-4"/></svg><span class="brandText">twiggy<b>genie</b></span></a>
+    <button class="navBtn location profileBtn" aria-label="Change city"><i data-i="pin"></i><span id="location">Bengaluru</span><i data-i="down"></i></button>
+    <nav class="tabs" aria-label="Explore">
+      <button class="tab active" data-view="discover" aria-current="page">Discover</button>
+      <button class="tab" data-view="menus">Menus</button>
+      <button class="tab" data-view="together"><i data-i="table"></i>Table for two</button>
+      <button class="tab" data-view="genie"><i data-i="magic"></i>Genie chat</button>
+    </nav>
+    <div class="navTools">
+    <button class="round deskSave" id="favourites" title="Saved dishes" aria-label="Saved dishes"><i data-i="heart"></i></button>
+    <button class="round" id="orders" title="Order history" aria-label="Order history"><i data-i="history"></i><em id="orderDot" class="liveDot" hidden></em></button>
+    <button id="more" class="round" aria-label="Profile and tools" aria-expanded="false" title="Profile and tools"><i data-i="user"></i></button>
+    <button id="mobileCart" aria-label="View cart and proof"><i data-i="bag"></i><span>Cart</span><b>0</b></button>
+    <div class="pop" id="toolMenu" hidden>
+      <button id="inviteFriends"><i data-i="table"></i>Group order</button>
+      <button id="profile" class="profileBtn"><i data-i="user"></i>Delivery profile</button>
+      <button id="mobileOrders"><i data-i="history"></i>Order history</button>
+      <button id="mobileSaved"><i data-i="heart"></i>Saved dishes</button>
+      <button data-view-link="inspector"><i data-i="activity"></i>Inspector<em id="inspectorBadge" class="tabCount" hidden>0</em></button>
+      <button data-view-link="eval"><i data-i="chart"></i>Eval Lab</button>
+      <button id="auth">Sign in</button>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main id="appShell">
+<section id="view-discover" class="view active">
+<div class="hero">
+<img class="cover" src="/assets/food/cover.webp" alt="" fetchpriority="high">
+<div class="wash"></div>
+<div class="lead">
+<div class="eyebrow"><i data-i="magic"></i> Your AI food concierge</div>
+<h1>What are you<br><em>craving?</em><svg class="flourish" viewBox="0 0 85 70" aria-hidden="true"><path d="M14 40Q30 20 34 10 M21 52Q45 40 62 37 M22 61L46 65"/></svg></h1>
+<form id="ask" class="ask">
+<i data-i="magic"></i><input id="question" aria-label="Ask about food" required maxlength="500" placeholder="Something spicy under ₹300, no peanuts…">
+<button type="button" class="round mic" id="heroMic" aria-label="Dictate request"><i data-i="mic"></i></button>
+<button class="go">Ask Genie <i data-i="arrow"></i></button>
+</form>
+<div class="quick">
+<button class="quickFilter" data-id="spicy"><i data-i="fire"></i>Spicy picks</button>
+<button class="quickFilter" data-id="fast"><i data-i="clock"></i>Under 30 min</button>
+<button class="quickFilter" data-id="sweet"><i data-i="cake"></i>Sweet tooth</button>
+</div>
+</div>
+<div id="spot"></div>
+</div>
+
+  <div class="sectionHead">
+    <h2 id="pickTitle">Genie’s <em>picks</em></h2>
+    <div class="pickTools">
+      <button id="taste" class="taste profileBtn"><i data-i="leaf"></i><span></span><i data-i="down"></i></button>
+      <button class="round bordered" id="previous" aria-label="Previous dishes"><i data-i="prev"></i></button>
+      <button class="round bordered" id="nextDishes" aria-label="Next dishes"><i data-i="next"></i></button>
+    </div>
+  </div>
+  <div id="picks" class="foodGrid" aria-live="polite"></div>
+  <div class="duoBanner"><div><div class="eyebrow">Table for two</div><h2>Two cravings. <em>One kitchen.</em></h2><p>Pick two tastes and a shared budget. See what fits together.</p></div><button data-view-link="together" class="primary">Pair two dishes <i data-i="arrow"></i></button></div>
+  <div class="sectionHead"><h2>Explore <em>kitchens</em></h2><button data-view-link="menus" class="textLink">All menus <i data-i="arrow"></i></button></div>
+  <div id="nearby" class="foodGrid"></div>
+</section>
+<section id="view-together" class="view">
+  <div class="pageContainer">
+    <div class="pageHead"><div><div class="eyebrow">Table for two</div><h2>Two cravings. <em>One kitchen.</em></h2>
+      <p>One dish each from the same kitchen. Both use your delivery profile and exclusions.</p></div>
+      <button class="secondary profileBtn" id="pairProfile">Edit profile</button>
+    </div>
+    <div class="pairControls">
+      <label>First craving<select id="first"></select></label>
+      <button id="shuffle" class="round bordered" aria-label="Choose two new tastes" title="Choose two new tastes"><i data-i="refresh"></i></button>
+      <label>Second craving<select id="second"></select></label>
+      <label>Shared budget (₹)<input type="number" min="1" step="1" id="share" value="500"></label>
+      <label>Prioritise<select id="pairSort"><option value="fast">Quickest delivery</option><option value="low">Lowest total</option><option value="rate">Highest rated</option></select></label>
+    </div>
+    <p id="pairCount" role="status"></p>
+    <div id="pairGrid"></div>
+  </div>
+</section>
+  <!-- VIEW 1: GENIE CHAT + LIVE CART / PROOF RAIL -->
+  <section id="view-genie" class="view">
+    <div class="chatColumn">
+     <div class="chatLabel"><button data-view-link="discover" class="textLink"><i data-i="prev"></i>Discover</button><span id="aiBadge" class="statusPill local">Connecting…</span><button data-view-link="inspector" class="textLink"><i data-i="activity"></i>Inspector</button></div>
+      <div id="feed" aria-live="polite">
+        <div id="welcome">
+          <div class="eyebrow">Genie chat</div>
+          <h2>Let’s find <em>your dish.</em></h2>
+          <p class="subtitle">Tell me your budget, timing or ingredients to avoid. Try English or Hinglish.</p>
+          <div id="examples">
+            <button data-prompt="Show me something spicy under ₹300, within 30 minutes, no peanuts"><img src="/assets/food/chilli-paneer.webp" alt=""><b>Turn up the heat</b><small>Under ₹300 · 30 min</small></button>
+            <button data-prompt="Show me a light vegetarian lunch under ₹350"><img src="/assets/food/idli-sambar.webp" alt=""><b id="meal">A light lunch</b><small>Veg · under ₹350</small></button>
+            <button data-prompt="Mujhe kuch teekha dikhao 300 ke andar bina peanuts"><img src="/assets/food/pav-bhaji.webp" alt=""><b>Ask in Hinglish</b><small>Teekha · bina peanuts</small></button>
+          </div>
+          <button id="browse" class="textLink">Browse local menus <span>→</span></button>
+        </div>
+        <div id="thread"></div>
+      </div>
+
+      <div class="composer">
+        <div class="chips">
+          <button class="chip chipGreen profileBtn"><svg><use href="#leaf"/></svg><span id="diet">Vegetarian</span></button>
+          <button class="chip profileBtn" id="budget">₹500 limit</button>
+          <button class="chip profileBtn" id="allergies">+ Allergens</button>
+          <div class="spacer"></div>
+          <button id="listen" class="iconToggle" title="Read replies aloud" aria-label="Read replies aloud" aria-pressed="false"><svg><use href="#sound"/></svg></button>
+        </div>
+        <form id="compose">
+          <textarea aria-label="Message Genie" rows="1" maxlength="500" placeholder="Ask Genie for a dish…" required></textarea>
+          <button type="button" id="micBtn" aria-label="Speak to Genie" title="Voice input"><svg><use href="#mic"/></svg></button>
+          <button id="send" aria-label="Send message" title="Send"><svg><use href="#up"/></svg></button>
+        </form>
+        <div class="fine">Simulated orders only · No real payments · Allergen checks reflect static v1 catalog labels, never kitchen cross-contact guarantees.</div>
+      </div>
+    </div>
+
+    <aside id="side" aria-label="Cart, proof evidence, and live order tracking">
+      <div class="railHeader">
+        <div class="railTabs" role="tablist">
+          <button role="tab" id="railCartTab" class="railTab active" aria-selected="true" data-rail="cart">
+            <svg><use href="#basket"/></svg><span>Cart</span><b id="count">0</b>
+          </button>
+          <button role="tab" id="railProofTab" class="railTab" aria-selected="false" data-rail="proof">
+            <svg><use href="#shield"/></svg><span>Proof</span><em id="proofDot" class="proofDot unknown" title="Verification status"></em>
+          </button>
+        </div>
+        <button id="clear" class="linkBtn" hidden>Clear</button>
+        <button class="x" id="closeCart" aria-label="Close cart drawer">×</button>
+      </div>
+
+      <div id="rail-cart" class="railPane active">
+        <div id="lines"></div>
+        <div id="totals"></div>
+        <div id="tracking"></div>
+      </div>
+
+      <div id="rail-proof" class="railPane">
+        <div id="proofPanel"></div>
+      </div>
+
+      <div id="delivery">
+        <svg><use href="#pin"/></svg>
+        <div>
+          <small>Deliver to</small>
+          <b id="address">City centre, Bengaluru</b>
+        </div>
+        <button class="linkBtn profileBtn">Edit</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- VIEW 2: MENUS -->
+  <section id="view-menus" class="view">
+    <div class="pageContainer">
+      <div class="pageHead">
+        <div>
+          <div class="eyebrow">DISCOVER BY KITCHEN</div>
+          <h2>Local menus in <em id="menuCity">Bengaluru</em></h2>
+          <p>Only open kitchens and dishes allowed by your active diet, allergen, and budget profile are shown.</p>
+        </div>
+        <div class="menuControls">
+          <label class="searchField">
+            <svg><use href="#search"/></svg>
+            <input id="menuSearch" type="search" placeholder="Search dishes or kitchens…" autocomplete="off">
+          </label>
+          <select id="menuSort" aria-label="Sort restaurants">
+            <option value="rating">Top rated</option>
+            <option value="price">Lowest price</option>
+            <option value="eta">Fastest ETA</option>
+          </select>
+        </div>
+      </div>
+      <div id="cuisinePills" class="pillRow"></div>
+      <div id="menuContent" class="foodGrid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: GENIE INTELLIGENCE INSPECTOR -->
+  <section id="view-inspector" class="view">
+    <div class="pageContainer">
+      <div class="pageHead">
+        <div>
+          <div class="eyebrow">OBSERVABILITY &amp; SAFETY</div>
+          <h2>Genie Intelligence <em>Inspector</em></h2>
+          <p>Expand a call to see its filtered inputs, results and execution time.</p>
+        </div>
+        <div class="inspectorMeta">
+          <button id="clearInspector" class="secondary">Clear session log</button>
+        </div>
+      </div>
+
+      <div class="kpiGrid" id="inspectorKpis"></div>
+
+      <div class="filterBar">
+        <div class="pillRow" id="inspectorFilters">
+          <button class="pill active" data-ins-filter="all">All calls</button>
+          <button class="pill" data-ins-filter="ok">Validated OK</button>
+          <button class="pill" data-ins-filter="blocked">Blocked / Error</button>
+        </div>
+        <span class="fineLeft" id="inspectorCountLabel">0 executions captured</span>
+      </div>
+
+      <div id="inspectorList" class="inspectorList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: GENIE EVAL LAB -->
+  <section id="view-eval" class="view">
+    <div class="pageContainer">
+      <div class="pageHead">
+        <div>
+          <div class="eyebrow">BENCHMARKS &amp; REGRESSION</div>
+          <h2>Genie <em>Eval Lab</em></h2>
+          <p>Loaded directly from saved evaluation artifacts in <code>results/</code>. Historical checkpoints, latest runs, and unavailable metrics are labeled explicitly.</p>
+        </div>
+        <div class="evalControls">
+          <select id="evalRunSelect" aria-label="Select evaluation run"></select>
+          <button id="refreshEval" class="secondary"><svg><use href="#refresh"/></svg>Refresh</button>
+        </div>
+      </div>
+
+      <div id="evalRunBanner" class="evalBanner"></div>
+      <div id="evalKpis" class="kpiGrid"></div>
+
+      <div class="evalGrid">
+        <article class="card">
+          <h3>Outcome breakdown</h3>
+          <p class="cardSub">How the selected run responded to the sample requests.</p>
+          <div id="evalOutcomeChart"></div>
+        </article>
+        <article class="card">
+          <h3>Run-over-run comparison</h3>
+          <p class="cardSub">Success rate &amp; mean latency across real saved runs.</p>
+          <div id="evalCompareChart"></div>
+        </article>
+      </div>
+
+      <div class="evalGrid">
+        <article class="card">
+          <h3>Latency distribution</h3>
+          <p class="cardSub">Per-case end-to-end SSE turn time (ms).</p>
+          <div id="evalLatencyChart"></div>
+        </article>
+        <article class="card" id="geminiCompareCard">
+          <h3>Local vs. Gemini comparison</h3>
+          <p class="cardSub">Archived Gemini runs used earlier code. They do not measure the current build.</p>
+          <div id="geminiCompareBody"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="cardHeadRow">
+          <div>
+            <h3>Case-by-case results</h3>
+            <p class="cardSub">Saved outcomes from the project evaluator.</p>
+          </div>
+          <div class="pillRow" id="evalCaseFilters">
+            <button class="pill active" data-case-filter="all">All</button>
+            <button class="pill" data-case-filter="pass">Passed</button>
+            <button class="pill" data-case-filter="fail">Failed</button>
+          </div>
+        </div>
+        <div class="tableWrap">
+          <table id="evalTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Status</th>
+                <th>Outcome</th>
+                <th>Total</th>
+                <th>Violations</th>
+                <th>Tools</th>
+                <th>Latency</th>
+                <th>Planner</th>
+                <th>Reply preview</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+<footer id="foot"><span>Simulated orders · AI food images are illustrative · Cross-contact is unverified</span>
+    <button data-view-link="inspector"><i data-i="activity"></i>Inspector</button>
+    <button data-view-link="eval"><i data-i="chart"></i>Eval Lab</button>
+  </footer>
+</main>
+
+<dialog id="modal" aria-labelledby="heading">
+  <div class="dialogHead">
+    <h2 id="heading"></h2>
+    <button class="x" id="close" aria-label="Close">×</button>
+  </div>
+  <div id="dialogBody"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
